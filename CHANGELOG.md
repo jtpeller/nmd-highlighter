@@ -4,6 +4,36 @@ This doc details the changes to the NMD Highlighter.
 
 Mostly based on [Keep a Changelog](http://keepachangelog.com/) for structure and concepts.
 
+## [0.2.0] - 2026.05.30
+
+### Added in [0.2.0]
+
+- Light/Dark/High-Contrast color definitions.
+  - This extension is now theme aware, which means you can control the colors for any theme type you use.
+- Low-contrast color warnings
+  - The extension will notify you when an extension does not hit a threshold.
+  - Don't worry, you can disable this warning via a per-rule flag (ignoreContrast) or a global configuration setting!
+
+### Changed in [0.2.0]
+
+- Icon gallery overhauled into the Rule Gallery. The Rule Gallery features:
+  - The ability to edit your active configuration directly from the gallery.
+  - The ability to create new rules.
+  - Clicking on an icon will open a larger preview.
+- Consolidated the rules definitions into a single, larger list of objects.
+  - No more hunting for your rules in your settings.json! It's now clean and all in one simple rule.
+  - This now allows you to create a rule in one singular object for all your needs!
+- No more default rules!
+  - This keeps it clean and allows returning to a clear state.
+  - It also means if you don't like the hardcoded default rules, you don't have to painstakingly disable them.
+- Matches must be exact and whole-word.
+  - This allows explicity and fine-grained control.
+  - No more "FIXES" matching to a keyword "FIX", for instance.
+- Matches has been overhauled as well, so if you wanted to utilize "//" as a comment, it no longer matches to URLs.
+- Many descriptions clarified for easier configuration.
+- The CSS used for the Markdown Preview is minified, for that extra optimization.
+- No longer bundle the README images (they are fetched from the GIT repo instead!)
+
 ## [0.1.0] - 2026.05.27
 
 Beta release!

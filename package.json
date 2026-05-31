@@ -1,7 +1,7 @@
 {
     "name": "nmd-highlighter",
     "displayName": "Notes Markdown (NMD) Highlighter",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "publisher": "jtpeller",
     "description": "Customizable semantic highlighting and gutter icons for Notes Markdown (.nmd) files",
     "author": {
@@ -10,7 +10,7 @@
     "engines": {
         "vscode": "^1.80.0"
     },
-    "icon": "assets/images/icon.webp",
+    "icon": "assets/icon.webp",
     "galleryBanner": {
         "color": "#0a0a0a",
         "theme": "dark"
@@ -50,8 +50,8 @@
                 "category": "NMD Highlighter"
             },
             {
-                "command": "nmdHighlighter.showIconGallery",
-                "title": "Show Icon Gallery",
+                "command": "nmdHighlighter.showRuleGallery",
+                "title": "Show Rule Gallery",
                 "category": "NMD Highlighter"
             }
         ],
@@ -96,208 +96,170 @@
                     "default": "#009f9f",
                     "description": "The default color used for LaTeX template definitions."
                 },
-                "NMDHighlighter.enabled": {
-                    "default": {
-                        "issue": true,
-                        "bug": true,
-                        "task": true,
-                        "fix": true,
-                        "done": true,
-                        "verified": true,
-                        "notes": true
-                    },
-                    "markdownDescription": "%NMDHighlighter.enabled.description%",
+                "NMDHighlighter.ignoreAllContrastWarnings": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to suppress low-contrast accessibility warnings for all rules."
+                },
+                "NMDHighlighter.contrastDiagnosticSeverity": {
+                    "type": "string",
+                    "enum": [
+                        "Error",
+                        "Warning",
+                        "Information",
+                        "Hint",
+                        "None"
+                    ],
+                    "default": "Warning",
+                    "description": "The severity level for low-contrast accessibility diagnostics in the Problems panel."
+                },
+                "NMDHighlighter.rules": {
+                    "type": "array",
                     "scope": "resource",
-                    "type": "object",
+                    "markdownDescription": "%NMDHighlighter.rules.description%",
                     "items": {
-                        "type": "boolean"
-                    }
-                },
-                "NMDHighlighter.keywords": {
-                    "default": {
-                        "issue": [
-                            "ISSUE",
-                            "CRITICAL"
+                        "type": "object",
+                        "required": [
+                            "name"
                         ],
-                        "bug": [
-                            "BUG",
-                            "FIXME"
-                        ],
-                        "task": [
-                            "TASK",
-                            "SUBTASK",
-                            "TODO"
-                        ],
-                        "fix": [
-                            "FIX"
-                        ],
-                        "done": [
-                            "DONE"
-                        ],
-                        "verified": [
-                            "VERIFIED"
-                        ],
-                        "notes": [
-                            "NOTE",
-                            "INFO",
-                            "COMMENT",
-                            "// "
-                        ]
-                    },
-                    "additionalProperties": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "description": "Unique identifier for this rule (e.g., 'TODO', 'IMPORTANT')."
+                            },
+                            "enabled": {
+                                "type": "boolean",
+                                "default": true,
+                                "description": "Whether this specific rule is active."
+                            },
+                            "ignoreContrast": {
+                                "type": "boolean",
+                                "default": false,
+                                "description": "Whether to suppress low-contrast accessibility warnings for this rule."
+                            },
+                            "keywords": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "description": "List of whole-word keywords that trigger this rule."
+                            },
+                            "icon": {
+                                "type": "string",
+                                "enum": [
+                                    "asterisk",
+                                    "bug",
+                                    "bug2",
+                                    "checkmark",
+                                    "down",
+                                    "exclaim",
+                                    "flag",
+                                    "git",
+                                    "info",
+                                    "key",
+                                    "left",
+                                    "lightning",
+                                    "pause",
+                                    "pencil",
+                                    "person",
+                                    "plane",
+                                    "play",
+                                    "reset",
+                                    "right",
+                                    "star",
+                                    "stop",
+                                    "unlock",
+                                    "up",
+                                    "warning"
+                                ],
+                                "description": "The gutter icon for this rule."
+                            },
+                            "colors": {
+                                "type": "object",
+                                "description": "Theme-aware color definitions for this rule.",
+                                "properties": {
+                                    "base": {
+                                        "type": "object",
+                                        "properties": {
+                                            "fg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            },
+                                            "bg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            }
+                                        }
+                                    },
+                                    "light": {
+                                        "type": "object",
+                                        "properties": {
+                                            "fg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            },
+                                            "bg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            }
+                                        }
+                                    },
+                                    "dark": {
+                                        "type": "object",
+                                        "properties": {
+                                            "fg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            },
+                                            "bg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            }
+                                        }
+                                    },
+                                    "hcLight": {
+                                        "type": "object",
+                                        "properties": {
+                                            "fg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            },
+                                            "bg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            }
+                                        }
+                                    },
+                                    "hcDark": {
+                                        "type": "object",
+                                        "properties": {
+                                            "fg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            },
+                                            "bg": {
+                                                "type": "string",
+                                                "format": "color-hex"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
-                    },
-                    "markdownDescription": "%NMDHighlighter.keywords.description%",
-                    "scope": "resource",
-                    "type": "object"
-                },
-                "NMDHighlighter.icons": {
-                    "default": {
-                        "issue": "exclaim",
-                        "bug": "bug",
-                        "task": "lightning",
-                        "fix": "checkmark",
-                        "done": "checkmark",
-                        "verified": "star",
-                        "notes": "pencil"
-                    },
-                    "additionalProperties": {
-                        "type": "string",
-                        "enum": [
-                            "asterisk",
-                            "bug",
-                            "bug2",
-                            "checkmark",
-                            "down",
-                            "exclaim",
-                            "flag",
-                            "git",
-                            "info",
-                            "key",
-                            "left",
-                            "lightning",
-                            "pause",
-                            "pencil",
-                            "person",
-                            "plane",
-                            "play",
-                            "reset",
-                            "right",
-                            "star",
-                            "stop",
-                            "unlock",
-                            "up",
-                            "warning"
-                        ],
-                        "enumItemLabels": [
-                            "Asterisk",
-                            "Bug",
-                            "Bug (Alt)",
-                            "Checkmark",
-                            "Down Arrow",
-                            "Exclamation Point",
-                            "Flag",
-                            "Git Branch",
-                            "Info",
-                            "Key",
-                            "Left Arrow",
-                            "Lightning Bolt",
-                            "Pause",
-                            "Pencil",
-                            "Person",
-                            "Plane",
-                            "Play",
-                            "Reset",
-                            "Right Arrow",
-                            "Star",
-                            "Stop",
-                            "Unlock",
-                            "Up Arrow",
-                            "Warning"
-                        ],
-                        "markdownEnumDescriptions": [
-                            "![asterisk](assets/icons/asterisk.svg) A simple multi-pointed asterisk or star symbol.",
-                            "![bug](assets/icons/bug.svg) A beetle-like bug icon, ideal for marking software defects.",
-                            "![bug2](assets/icons/bug2.svg) An alternate bug icon variant.",
-                            "![checkmark](assets/icons/checkmark.svg) A checkmark icon for verified or completed items.",
-                            "![down](assets/icons/down.svg) A standard downward-pointing arrow.",
-                            "![exclaim](assets/icons/exclaim.svg) A circular icon containing an exclamation point for issues or warnings.",
-                            "![flag](assets/icons/flag.svg) A triangular flag icon for marking milestones or points of interest.",
-                            "![git](assets/icons/git.svg) A branch symbol for Git or version control related notes.",
-                            "![info](assets/icons/info.svg) A circular info icon for helpful annotations.",
-                            "![key](assets/icons/key.svg) A key icon for passwords, secrets, or access-related notes.",
-                            "![left](assets/icons/left.svg) A left-pointing arrow icon.",
-                            "![lightning](assets/icons/lightning.svg) A lightning bolt icon for high-priority or urgent tasks.",
-                            "![pause](assets/icons/pause.svg) A standard vertical-bar pause symbol.",
-                            "![pencil](assets/icons/pencil.svg) A pencil icon representing a draft, edit, or general note.",
-                            "![person](assets/icons/person.svg) A person silhouette icon for assignments or user-specific notes.",
-                            "![plane](assets/icons/plane.svg) A plane icon for travel, shipping, or deployment notes.",
-                            "![play](assets/icons/play.svg) A triangle play button symbol for starting processes.",
-                            "![reset](assets/icons/reset.svg) A circular arrow icon for resets, refreshes, or repeating tasks.",
-                            "![right](assets/icons/right.svg) A right-pointing arrow icon.",
-                            "![star](assets/icons/star.svg) A 5-pointed star icon for favorites, highlights, or achievements.",
-                            "![stop](assets/icons/stop.svg) A standard square stop symbol.",
-                            "![unlock](assets/icons/unlock.svg) An open padlock icon representing security or access status.",
-                            "![up](assets/icons/up.svg) An upward-pointing arrow.",
-                            "![warning](assets/icons/warning.svg) A warning triangle for critical alerts, hazards, or attention."
-                        ]
-                    },
-                    "markdownDescription": "%NMDHighlighter.icons.description%",
-                    "scope": "resource",
-                    "type": "object"
-                },
-                "NMDHighlighter.fgColors": {
-                    "default": {
-                        "issue": "#FF5252",
-                        "bug": "#FF6900",
-                        "task": "#FFB300",
-                        "fix": "#448AFF",
-                        "done": "#4CAF50",
-                        "verified": "#FFFFFF",
-                        "notes": "#fc79b2"
-                    },
-                    "additionalProperties": {
-                        "type": "string",
-                        "format": "color-hex",
-                        "default": "#FFFFFF"
-                    },
-                    "markdownDescription": "%NMDHighlighter.fgColors.description%",
-                    "scope": "resource",
-                    "type": "object"
-                },
-                "NMDHighlighter.bgColors": {
-                    "default": {
-                        "issue": "#00000000",
-                        "bug": "#00000000",
-                        "task": "#00000000",
-                        "fix": "#00000000",
-                        "done": "#00000000",
-                        "verified": "#137216",
-                        "notes": "#00000000"
-                    },
-                    "additionalProperties": {
-                        "type": "string",
-                        "format": "color-hex",
-                        "default": "#00000000"
-                    },
-                    "markdownDescription": "%NMDHighlighter.bgColors.description%",
-                    "scope": "resource",
-                    "type": "object"
+                    }
                 }
             }
         }
     },
     "scripts": {
-        "compile": "npm run check-types && node esbuild.js",
+        "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+        "compile": "npm run clean && npm run check-types && node esbuild.js",
         "check-types": "tsc --noEmit",
         "watch": "npm-run-all -p watch:*",
         "watch:esbuild": "node esbuild.js --watch",
         "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
         "vscode:prepublish": "npm run package",
-        "package": "npm run check-types && node esbuild.js --production"
+        "package": "npm run clean && npm run check-types && node esbuild.js --production"
     },
     "devDependencies": {
         "@types/markdown-it": "^14.1.2",
