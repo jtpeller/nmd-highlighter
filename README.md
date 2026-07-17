@@ -1,5 +1,10 @@
 # Notes Markdown Highlighter
 
+![Open VSX Version](https://img.shields.io/open-vsx/v/jtpeller/nmd-highlighter?style=for-the-badge)
+![Open VSX Downloads](https://img.shields.io/open-vsx/dt/jtpeller/nmd-highlighter?style=for-the-badge)
+![Open VSX Rating](https://img.shields.io/open-vsx/rating/jtpeller/nmd-highlighter?style=for-the-badge)
+![GitHub License](https://img.shields.io/github/license/jtpeller/nmd-highlighter?style=for-the-badge)
+
 Visual Studio Code (VSCode) extension for Notes Markdown, a custom file type which can be used for daily notes.
 
 [Marketplace Link](https://marketplace.visualstudio.com/items?itemName=jtpeller.nmd-highlighter)
@@ -11,6 +16,11 @@ Notes Markdown is a custom format that allows creating notes for school, work, a
 Your Notes exist in standard Markdown format, so they are widely supported, Git-friendly, and easy to use.
 
 This extension enables special highlighting rules, useful commands, and more. It makes your note-taking journey easier and more efficient.
+
+The contents of the extension are kept intentionally small. The VSIX file containing only what is necessary (notice the difference when images are included!)
+
+![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/jtpeller/nmd-highlighter?style=for-the-badge)
+![GitHub repo size](https://img.shields.io/github/repo-size/jtpeller/nmd-highlighter?style=for-the-badge)
 
 ## Motivation
 
