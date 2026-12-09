@@ -4,6 +4,27 @@ This doc details the changes to the NMD Highlighter.
 
 Mostly based on [Keep a Changelog](http://keepachangelog.com/) for structure and concepts.
 
+## [0.3.0] - 2026.12.08
+
+### Added in [0.3.0]
+
+- Added 52 new icons!
+  - Nearly all icons are now sourced from: <https://lucide.dev/icons/>
+  - Exceptions: bug, bug2, git, and lightning.
+- Monthly template generator now uses week number as a subtitle rather than a hyper generic (and useless) "Notes" block.
+- You can now easily drag or reorder rules right from the Rule Gallery, allowing quick changes to your rule priority order.
+
+### Changed in [0.3.0]
+
+- All other icons (excepted the aformented excluded ones) have been aligned to match styling.
+- Optimized the code to better handle the utilities, rules, etc.
+  - Extracted monthly template generation logic to another file, while the configuration step remains in the main extension code.
+
+### Fixed in [0.3.0]
+
+- Bold, italic, strikethrough, code, and links all stand out much better than before.
+- Markdown preview looks better now too.
+
 ## [0.2.0] - 2026.05.30
 
 ### Added in [0.2.0]
@@ -86,8 +107,8 @@ Beta release!
 ### Changed in [0.0.7]
 
 - NMD-lines are shorter, so they don't take as much space and look as strange.
-- PATCH: NMD-lines can now adequately display `code`, *italics*, **bold**, etc.
-- Improved shut down and settings load to be a bit faster (*allegedly*).
+- PATCH: NMD-lines can now adequately display `code`, _italics_, **bold**, etc.
+- Improved shut down and settings load to be a bit faster (_allegedly_).
 
 ## [0.0.6] - 2026.03.29
 

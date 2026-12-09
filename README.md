@@ -132,7 +132,7 @@ Another command is the Monthly Note File Generator, which is useful if you take 
 
 1. Which month and year you are targeting
 2. Whether you want to include weekends
-3. The first day of the week (***Do you fall for the Sunday-is-the-first-day-of-the-week propaganda? well, do ya?***)
+3. The first day of the week (**_Do you fall for the Sunday-is-the-first-day-of-the-week propaganda? well, do ya?_**)
 4. Whether the days should be ascending or descending (should the last day of the month be at the top or the bottom?)
 
 The format of the file is:
@@ -140,7 +140,7 @@ The format of the file is:
 ```markdown
 # MM/YYYY
 
-## Notes
+## Week XX
 
 ### MM/DD
 

@@ -12,9 +12,9 @@ export class ContrastFixProvider implements vscode.CodeActionProvider {
     }
 
     private createFix(diagnostic: vscode.Diagnostic): vscode.CodeAction {
-        // Format: nmd-contrast:${rule.name}:${issue.mode}:${issue.suggestion}
+        // Format: nmd-contrast:${encodeURIComponent(rule.name)}:${issue.mode}:${issue.suggestion}
         const parts = (diagnostic.code as string).split(':');
-        const ruleName = parts[1];
+        const ruleName = decodeURIComponent(parts[1]);
         const mode = parts[2];
         const suggestion = parts[3];
 

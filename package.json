@@ -1,272 +1,384 @@
 {
-    "name": "nmd-highlighter",
-    "displayName": "Notes Markdown (NMD) Highlighter",
-    "version": "0.2.0",
-    "publisher": "jtpeller",
-    "description": "Customizable semantic highlighting and gutter icons for Notes Markdown (.nmd) files",
-    "author": {
-        "name": "jtpeller"
-    },
-    "engines": {
-        "vscode": "^1.80.0"
-    },
-    "icon": "assets/icon.webp",
-    "galleryBanner": {
-        "color": "#0a0a0a",
-        "theme": "dark"
-    },
-    "pricing": "Free",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/jtpeller/nmd-highlighter.git"
-    },
-    "categories": [
-        "Other"
+  "name": "nmd-highlighter",
+  "displayName": "Notes Markdown (NMD) Highlighter",
+  "version": "0.3.0",
+  "publisher": "jtpeller",
+  "description": "Customizable semantic highlighting and gutter icons for Notes Markdown (.nmd) files",
+  "author": {
+    "name": "jtpeller"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "icon": "assets/icon.webp",
+  "galleryBanner": {
+    "color": "#0a0a0a",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jtpeller/nmd-highlighter.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nmdHighlighter.insertTimestamp",
+        "title": "Insert Current Timestamp",
+        "category": "NMD Highlighter"
+      },
+      {
+        "command": "nmdHighlighter.insertRightArrow",
+        "title": "Insert LaTeX Right Arrow",
+        "category": "NMD Highlighter"
+      },
+      {
+        "command": "nmdHighlighter.insertDefinitionTemplate",
+        "title": "Insert Definition Template",
+        "category": "NMD Highlighter"
+      },
+      {
+        "command": "nmdHighlighter.generateMonthlyTemplate",
+        "title": "Generate Monthly Template",
+        "category": "NMD Highlighter"
+      },
+      {
+        "command": "nmdHighlighter.showRuleGallery",
+        "title": "Show Rule Gallery",
+        "category": "NMD Highlighter"
+      }
     ],
-    "activationEvents": [
-        "onLanguage:markdown"
+    "keybindings": [
+      {
+        "command": "nmdHighlighter.insertTimestamp",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "nmdHighlighter.insertRightArrow",
+        "key": "ctrl+k `",
+        "mac": "cmd+k `",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "nmdHighlighter.insertDefinitionTemplate",
+        "key": "ctrl+k ctrl+d",
+        "mac": "cmd+k cmd+d",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
     ],
-    "main": "./dist/extension.js",
-    "contributes": {
-        "commands": [
-            {
-                "command": "nmdHighlighter.insertTimestamp",
-                "title": "Insert Current Timestamp",
-                "category": "NMD Highlighter"
-            },
-            {
-                "command": "nmdHighlighter.insertRightArrow",
-                "title": "Insert LaTeX Right Arrow",
-                "category": "NMD Highlighter"
-            },
-            {
-                "command": "nmdHighlighter.insertDefinitionTemplate",
-                "title": "Insert Definition Template",
-                "category": "NMD Highlighter"
-            },
-            {
-                "command": "nmdHighlighter.generateMonthlyTemplate",
-                "title": "Generate Monthly Template",
-                "category": "NMD Highlighter"
-            },
-            {
-                "command": "nmdHighlighter.showRuleGallery",
-                "title": "Show Rule Gallery",
-                "category": "NMD Highlighter"
-            }
-        ],
-        "keybindings": [
-            {
-                "command": "nmdHighlighter.insertTimestamp",
-                "key": "ctrl+shift+t",
-                "mac": "cmd+shift+t",
-                "when": "editorTextFocus && editorLangId == markdown"
-            },
-            {
-                "command": "nmdHighlighter.insertRightArrow",
-                "key": "ctrl+k `",
-                "mac": "cmd+k `",
-                "when": "editorTextFocus && editorLangId == markdown"
-            },
-            {
-                "command": "nmdHighlighter.insertDefinitionTemplate",
-                "key": "ctrl+k ctrl+d",
-                "mac": "cmd+k cmd+d",
-                "when": "editorTextFocus && editorLangId == markdown"
-            }
-        ],
-        "markdown.markdownItPlugins": true,
-        "markdown.previewStyles": [
-            "./styles/nmd-styles.css"
-        ],
-        "languages": [
-            {
-                "id": "markdown",
-                "extensions": [
-                    ".nmd"
-                ]
-            }
-        ],
-        "configuration": {
-            "title": "Notes Markdown (NMD) Highlighter",
+    "markdown.markdownItPlugins": true,
+    "markdown.previewStyles": [
+      "./styles/nmd-styles.css"
+    ],
+    "languages": [
+      {
+        "id": "markdown",
+        "extensions": [
+          ".nmd"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Notes Markdown (NMD) Highlighter",
+      "properties": {
+        "NMDHighlighter.definitionColor": {
+          "type": "string",
+          "format": "color-hex",
+          "default": "#009f9f",
+          "description": "The default color used for LaTeX template definitions."
+        },
+        "NMDHighlighter.ignoreAllContrastWarnings": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to suppress low-contrast accessibility warnings for all rules."
+        },
+        "NMDHighlighter.contrastDiagnosticSeverity": {
+          "type": "string",
+          "enum": [
+            "Error",
+            "Warning",
+            "Information",
+            "Hint",
+            "None"
+          ],
+          "default": "Warning",
+          "description": "The severity level for low-contrast accessibility diagnostics in the Problems panel."
+        },
+        "NMDHighlighter.monthlyTemplate.defaultOrder": {
+          "type": "string",
+          "enum": [
+            "oldestFirst",
+            "newestFirst"
+          ],
+          "enumDescriptions": [
+            "Ascending order from day 1 to the end of the month.",
+            "Descending order from the end of the month down to day 1."
+          ],
+          "default": "oldestFirst",
+          "description": "Default day order when generating a monthly template."
+        },
+        "NMDHighlighter.monthlyTemplate.defaultIncludeWeekends": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the monthly template generator defaults to including Saturdays and Sundays."
+        },
+        "NMDHighlighter.monthlyTemplate.defaultStartDay": {
+          "type": "string",
+          "enum": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "default": "Monday",
+          "description": "Default first day of the week for the monthly template generator."
+        },
+        "NMDHighlighter.monthlyTemplate.weekNumbering": {
+          "type": "string",
+          "enum": [
+            "perMonth",
+            "yearWide"
+          ],
+          "enumDescriptions": [
+            "Number weeks starting at Week 1 for each month.",
+            "Number weeks across the full calendar year (Week 1 to 52/53)."
+          ],
+          "default": "perMonth",
+          "description": "Default week numbering mode for monthly template week headings."
+        },
+        "NMDHighlighter.monthlyTemplate.firstWeekRule": {
+          "type": "string",
+          "enum": [
+            "containsJan1",
+            "isoMajority",
+            "firstFullWeek",
+            "firstFullWeekZero"
+          ],
+          "enumDescriptions": [
+            "Week 1 is the week containing January 1 (partial first week).",
+            "Week 1 is the first week with 4 or more days in the new year (ISO 8601 style).",
+            "Week 1 begins on the first Start Day on or after January 1; earlier days belong to the previous year's last week.",
+            "Week 1 begins on the first Start Day on or after January 1; earlier days are labeled Week 0."
+          ],
+          "default": "isoMajority",
+          "description": "How Week 1 of the year is determined when using year-wide week numbering."
+        },
+        "NMDHighlighter.rules": {
+          "type": "array",
+          "scope": "resource",
+          "markdownDescription": "%NMDHighlighter.rules.description%",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
             "properties": {
-                "NMDHighlighter.definitionColor": {
-                    "type": "string",
-                    "format": "color-hex",
-                    "default": "#009f9f",
-                    "description": "The default color used for LaTeX template definitions."
+              "name": {
+                "type": "string",
+                "description": "Unique identifier for this rule (e.g., 'TODO', 'IMPORTANT')."
+              },
+              "enabled": {
+                "type": "boolean",
+                "default": true,
+                "description": "Whether this specific rule is active."
+              },
+              "ignoreContrast": {
+                "type": "boolean",
+                "default": false,
+                "description": "Whether to suppress low-contrast accessibility warnings for this rule."
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "type": "string"
                 },
-                "NMDHighlighter.ignoreAllContrastWarnings": {
-                    "type": "boolean",
-                    "default": false,
-                    "description": "Whether to suppress low-contrast accessibility warnings for all rules."
-                },
-                "NMDHighlighter.contrastDiagnosticSeverity": {
-                    "type": "string",
-                    "enum": [
-                        "Error",
-                        "Warning",
-                        "Information",
-                        "Hint",
-                        "None"
-                    ],
-                    "default": "Warning",
-                    "description": "The severity level for low-contrast accessibility diagnostics in the Problems panel."
-                },
-                "NMDHighlighter.rules": {
-                    "type": "array",
-                    "scope": "resource",
-                    "markdownDescription": "%NMDHighlighter.rules.description%",
-                    "items": {
-                        "type": "object",
-                        "required": [
-                            "name"
-                        ],
-                        "properties": {
-                            "name": {
-                                "type": "string",
-                                "description": "Unique identifier for this rule (e.g., 'TODO', 'IMPORTANT')."
-                            },
-                            "enabled": {
-                                "type": "boolean",
-                                "default": true,
-                                "description": "Whether this specific rule is active."
-                            },
-                            "ignoreContrast": {
-                                "type": "boolean",
-                                "default": false,
-                                "description": "Whether to suppress low-contrast accessibility warnings for this rule."
-                            },
-                            "keywords": {
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                },
-                                "description": "List of whole-word keywords that trigger this rule."
-                            },
-                            "icon": {
-                                "type": "string",
-                                "enum": [
-                                    "asterisk",
-                                    "bug",
-                                    "bug2",
-                                    "checkmark",
-                                    "down",
-                                    "exclaim",
-                                    "flag",
-                                    "git",
-                                    "info",
-                                    "key",
-                                    "left",
-                                    "lightning",
-                                    "pause",
-                                    "pencil",
-                                    "person",
-                                    "plane",
-                                    "play",
-                                    "reset",
-                                    "right",
-                                    "star",
-                                    "stop",
-                                    "unlock",
-                                    "up",
-                                    "warning"
-                                ],
-                                "description": "The gutter icon for this rule."
-                            },
-                            "colors": {
-                                "type": "object",
-                                "description": "Theme-aware color definitions for this rule.",
-                                "properties": {
-                                    "base": {
-                                        "type": "object",
-                                        "properties": {
-                                            "fg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            },
-                                            "bg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            }
-                                        }
-                                    },
-                                    "light": {
-                                        "type": "object",
-                                        "properties": {
-                                            "fg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            },
-                                            "bg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            }
-                                        }
-                                    },
-                                    "dark": {
-                                        "type": "object",
-                                        "properties": {
-                                            "fg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            },
-                                            "bg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            }
-                                        }
-                                    },
-                                    "hcLight": {
-                                        "type": "object",
-                                        "properties": {
-                                            "fg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            },
-                                            "bg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            }
-                                        }
-                                    },
-                                    "hcDark": {
-                                        "type": "object",
-                                        "properties": {
-                                            "fg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            },
-                                            "bg": {
-                                                "type": "string",
-                                                "format": "color-hex"
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                "description": "List of whole-word keywords that trigger this rule."
+              },
+              "icon": {
+                "type": "string",
+                "enum": [
+                  "asterisk",
+                  "ban",
+                  "bell",
+                  "bookmark",
+                  "bot",
+                  "bug",
+                  "bug2",
+                  "calendar",
+                  "camera",
+                  "checkmark",
+                  "cloud-rain",
+                  "cloud",
+                  "copy",
+                  "down",
+                  "download",
+                  "exclaim",
+                  "eye-off",
+                  "eye",
+                  "face-angry",
+                  "face-frown",
+                  "face-grin",
+                  "face-neutral",
+                  "face-smile",
+                  "file",
+                  "fire",
+                  "flag-square",
+                  "flag",
+                  "git",
+                  "globe",
+                  "heart",
+                  "house",
+                  "image",
+                  "info",
+                  "key",
+                  "leaf",
+                  "left",
+                  "lightbulb",
+                  "lightning",
+                  "link",
+                  "lock-open",
+                  "lock",
+                  "mail",
+                  "map-pin",
+                  "message",
+                  "messages",
+                  "paperclip",
+                  "pause",
+                  "pencil",
+                  "phone",
+                  "pin",
+                  "plane",
+                  "play",
+                  "plus",
+                  "power-off",
+                  "power",
+                  "reset",
+                  "right",
+                  "rocket",
+                  "save",
+                  "search",
+                  "send",
+                  "settings",
+                  "shield-check",
+                  "sparkles",
+                  "star",
+                  "stop",
+                  "sun",
+                  "trash",
+                  "up",
+                  "user-group",
+                  "user-round",
+                  "user",
+                  "warning",
+                  "x"
+                ],
+                "description": "The gutter icon for this rule."
+              },
+              "colors": {
+                "type": "object",
+                "description": "Theme-aware color definitions for this rule.",
+                "properties": {
+                  "base": {
+                    "type": "object",
+                    "properties": {
+                      "fg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      },
+                      "bg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      }
                     }
+                  },
+                  "light": {
+                    "type": "object",
+                    "properties": {
+                      "fg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      },
+                      "bg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      }
+                    }
+                  },
+                  "dark": {
+                    "type": "object",
+                    "properties": {
+                      "fg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      },
+                      "bg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      }
+                    }
+                  },
+                  "hcLight": {
+                    "type": "object",
+                    "properties": {
+                      "fg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      },
+                      "bg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      }
+                    }
+                  },
+                  "hcDark": {
+                    "type": "object",
+                    "properties": {
+                      "fg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      },
+                      "bg": {
+                        "type": "string",
+                        "format": "color-hex"
+                      }
+                    }
+                  }
                 }
+              }
             }
+          }
         }
-    },
-    "scripts": {
-        "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
-        "compile": "npm run clean && npm run check-types && node esbuild.js",
-        "check-types": "tsc --noEmit",
-        "watch": "npm-run-all -p watch:*",
-        "watch:esbuild": "node esbuild.js --watch",
-        "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
-        "vscode:prepublish": "npm run package",
-        "package": "npm run clean && npm run check-types && node esbuild.js --production"
-    },
-    "devDependencies": {
-        "@types/markdown-it": "^14.1.2",
-        "@types/node": "^16.18.126",
-        "@types/vscode": "^1.80.0",
-        "esbuild": "^0.27.4",
-        "ts-node": "^10.9.2",
-        "typescript": "^5.x"
+      }
     }
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "compile": "npm run clean && npm run check-types && node esbuild.js",
+    "check-types": "tsc --noEmit",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "vscode:prepublish": "npm run package",
+    "package": "npm run clean && npm run check-types && node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^16.18.126",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.27.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.x"
+  }
 }
