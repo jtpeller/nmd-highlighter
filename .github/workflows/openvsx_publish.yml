@@ -1,0 +1,13 @@
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # only needed if the trusted publisher pins an environment
+    environment: publish
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+      - run: npm ci
+      - run: npx ovsx publish --trusted-publishing
