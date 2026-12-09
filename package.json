@@ -1,7 +1,7 @@
 {
   "name": "nmd-highlighter",
   "displayName": "Notes Markdown (NMD) Highlighter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "jtpeller",
   "description": "Customizable semantic highlighting and gutter icons for Notes Markdown (.nmd) files",
   "author": {
